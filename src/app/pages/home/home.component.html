@@ -1,0 +1,49 @@
+<div class="page-wrapper">
+  <mat-card class="card">
+
+    <div class="title">
+      <span>ROOM ENTRY</span>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="combained">
+      <label class="label">Name</label>
+      <div  class="field">
+        <input  formControlName="name" placeholder="Enter Your Name" class="room-code-input" />
+      </div>
+      <div *ngIf="form.get('name')?.touched && form.get('name')?.invalid" class="error error-container">
+        Name is required
+      </div>
+    </div>
+
+    <div class="combained">
+      <label class="label">Room Code</label>
+      <div class="field">
+        <input   formControlName="roomCode" placeholder="Enter Your Room Code" class="room-code-input" />
+      </div>
+      <div *ngIf="form.get('roomCode')?.touched && form.get('roomCode')?.invalid" class="error error-container">
+          Room Code is required
+        </div>
+    </div>
+
+
+    <button
+      class="submit-btn"
+      [disabled]="form.invalid"
+      (click)="submit()">
+      SUBMIT
+    </button>
+    </form>
+    <div class="note">
+      <span class="info">
+        <img src="img/icon_noti.png" alt="Info Icon" class="info-icon" />
+      </span>
+     <div class="bottom_notice">
+        <h4>
+          NOTE
+        </h4>
+        <p>(NOTE SECTION FOR THE ROOM CREATION FORM)</p>
+     </div>
+    </div>
+
+  </mat-card>
+</div>
